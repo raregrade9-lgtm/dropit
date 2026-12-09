@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dropit – Delivery for Anything</title>
+<meta name="claude:search" content="Dropit is a delivery app where you order food, groceries and book parcel courier pickups in one place. It has a hero banner, category filters, store ratings, item popups with extras, favourites, saved addresses, scheduled delivery, promo codes, sign in, dark and light mode, ratings and reorder, an animated live driver map, plus staff-only driver and admin views, backed by Firebase accounts and a Realtime Database for orders. Styled like Uber Eats or Bolt Food.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#14171c;--mu:#6b7380;--ac:#ff5a1f;--ac2:#fff;--bd:#e5e8ec;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1114;--card:#1a1d22;--tx:#f2f4f7;--mu:#9aa3af;--bd:#2a2e35;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1114;--card:#1a1d22;--tx:#f2f4f7;--mu:#9aa3af;--bd:#2a2e35;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:640px;margin:0 auto;padding-bottom:90px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:22px}h1 span{color:var(--ac)}
+.cartbtn{background:var(--ac);color:var(--ac2);border:0;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;cursor:pointer}
+nav{display:flex;gap:8px;padding:0 16px 10px;overflow-x:auto}
+nav button{flex:1;white-space:nowrap;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer}
+nav button.on{background:var(--ac);color:var(--ac2);border-color:var(--ac)}
+main{padding:0 16px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:15px;font-family:inherit;margin:4px 0 12px}
+label{font-size:13px;color:var(--mu)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.item .e{font-size:40px}.item b{font-size:15px}.item small{color:var(--mu)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.add{background:var(--ac);color:var(--ac2);border:0;border-radius:10px;padding:7px 12px;font-weight:600;cursor:pointer}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.big{width:100%;background:var(--ac);color:var(--ac2);border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;cursor:pointer}
+.steps{display:flex;gap:4px;margin:10px 0 6px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--bd)}.steps i.d{background:var(--ac)}
+.mu{color:var(--mu);font-size:13px}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:10}
+#sheet.show{display:flex}
+#sheet>div{background:var(--bg);width:100%;max-width:640px;margin:0 auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow:auto}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+.empty{text-align:center;color:var(--mu);padding:40px 0}
+.link{background:none;border:0;color:var(--ac);cursor:pointer;font-size:14px}
+.err{color:#e5484d;font-size:13px;min-height:18px;margin-bottom:6px}
+.hero{background:linear-gradient(135deg,#ff5a1f,#ff9a3c);color:#fff;border-radius:20px;padding:22px 20px;margin-bottom:14px}
+.hero h2{margin:0 0 6px;font-size:30px;line-height:1.1}.hero p{margin:0;opacity:.95}
+.deals,.chips{display:flex;gap:10px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+.deal{flex:0 0 auto;background:var(--card);border:1px dashed var(--ac);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;cursor:pointer}
+.deal b{color:var(--ac)}.deal span{font-size:12px;color:var(--mu)}
+.chip{flex:0 0 auto;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--ac2);border-color:var(--ac)}
+.ph{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.ph .e{font-size:44px}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.heart{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:var(--card);color:var(--ac);font-size:18px;cursor:pointer;z-index:2}
+.star{background:none;border:0;font-size:22px;color:var(--ac);cursor:pointer;padding:0 2px}
+@keyframes pop{50%{transform:scale(1.25)}}.bump{animation:pop .35s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}#sheet>div{animation:up .25s}
+button:active{transform:scale(.97)}.item{cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;display:none}
+</style>
+</head>
+<body>
+<header><h1>Drop<span>it</span> 📦</h1><div style="display:flex;gap:8px"><button class="cartbtn" id="tb" aria-label="Switch between dark and light mode" style="background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:9px 12px">🌙</button><button class="cartbtn" id="ub" style="background:var(--card);color:var(--tx);border:1px solid var(--bd)">Sign in</button><button class="cartbtn" id="cb">🛒 <span id="cc">0</span></button></div></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="ft" style="display:none;text-align:center;padding:20px;font-size:13px"><button class="link" data-v="driver">Driver view</button> · <button class="link" data-v="admin">Admin</button></div>
+<div id="sheet"><div id="sh"></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyBRWDs-UJ8_PDw26yc9kP_WxL51lSmDw20",authDomain:"dropit-4f059.firebaseapp.com",databaseURL:"https://dropit-4f059-default-rtdb.firebaseio.com",projectId:"dropit-4f059",storageBucket:"dropit-4f059.firebasestorage.app",messagingSenderId:"633863949646",appId:"1:633863949646:web:54a6a1d770ec282c75621f"});
+const auth=firebase.auth(),db=firebase.database();let staff=false,unsub=null;
+const FOOD=[["Cheese Burger","Burger Barn",65,"🍔"],["Margherita Pizza","Pizza Place",89,"🍕"],["Salmon Sushi Box","Sushi Co.",129,"🍣"],["Chicken Wrap","Wrap Shack",55,"🌯"],["Beef Tacos x3","Taco Town",79,"🌮"],["Fries & Dip","Burger Barn",32,"🍟"],["Chicken Curry","Spice Route",95,"🍛"],["Chocolate Shake","Shake Lab",42,"🥤"]];
+const GROC=[["Fresh Milk 2L","Dairy",38,"🥛"],["Brown Bread","Bakery",22,"🍞"],["Eggs x18","Dairy",69,"🥚"],["Bananas 1kg","Fruit",28,"🍌"],["Apples 1kg","Fruit",35,"🍎"],["Rice 2kg","Pantry",54,"🍚"],["Tomatoes 500g","Veg",24,"🍅"],["Coffee 250g","Pantry",85,"☕"]];
+const SIZES={Small:45,Medium:75,Large:120};
+let tab="food",cart={},orders=[],q="",users={},me=null,mode="in",next=null,cat="",promo=null;
+
+
+const $=s=>document.querySelector(s);
+const R=n=>"R"+n.toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{};
+const TABS=[["food","🍔 Food"],["groc","🛒 Groceries"],["parcel","📦 Parcel"],["orders","🧾 Orders"]];
+function nav(){$("#nav").innerHTML=TABS.map(t=>`<button class="${tab==t[0]?"on":""}" data-t="${t[0]}">${t[1]}</button>`).join("")}
+$("#nav").onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;q="";cat="";render()}};
+function list(data,pre){
+  const items=data.map((d,i)=>[d,i]).filter(([d,i])=>(d[0]+d[1]).toLowerCase().includes(q.toLowerCase())&&(!cat||(cat=="__fav"?favs.includes(pre+i):d[1]===cat)));
+  return hero()+`<input id="q" placeholder="Search…" value="${esc(q)}">`+chips(data)+`<div class="grid">${items.map(([d,i])=>`<div class="item" data-d="${pre+i}"><div class="ph"><span class="e">${d[3]}</span><img src="images/${slug(d[0])}.jpg" alt="${esc(d[0])}" loading="lazy"><button class="heart" data-f="${pre+i}" aria-label="Favourite">${favs.includes(pre+i)?"♥":"♡"}</button></div><b>${d[0]}</b><small>${d[1]}</small><small style="color:var(--ac)">${sl(d[1])}</small><div class="row"><b>${R(d[2])}</b><button class="add" data-id="${pre+i}">Add</button></div></div>`).join("")||'<div class="empty">Nothing found</div>'}</div>`;
+}
+function parcelView(){
+  return `<div class="panel"><b>Book a courier</b><p class="mu">Send anything across town. Pick it up and drop it off.</p>
+  <label>Pickup address</label><input id="pu" placeholder="e.g. 12 Main Street">
+  <label>Drop-off address</label><input id="do" placeholder="e.g. 48 Oak Avenue">
+  <label>Parcel size</label><select id="sz">${Object.entries(SIZES).map(([k,v])=>`<option value="${k}">${k} – ${R(v)}</option>`).join("")}</select>
+  <label>Delivery speed</label><select id="sp"><option value="0">Standard (same day)</option><option value="40">Express (+R40, within 1 hour)</option></select>
+  <label>Notes for the driver</label><textarea id="nt" rows="2" placeholder="Fragile, call on arrival…"></textarea>
+  <button class="big" id="bk">Book pickup</button></div>`;
+}
+function ordersView(){
+  if(!me)return '<div class="empty">Sign in to see your orders.<br><br><button class="big" id="oi">Sign in / Register</button></div>';const mine=orders.filter(o=>o.u===me.email);if(!mine.length)return '<div class="empty">No orders yet.<br>Your deliveries will show up here.</div>';
+  return mine.map(o=>{const st=o.parcel?["Booked","Picked up","On the way","Delivered"]:["Placed","Preparing","On the way","Delivered"];
+    return `<div class="panel"><div class="row"><b>#${o.id} · ${o.parcel?"Parcel":"Order"}</b><b>${R(o.total)}</b></div><div class="mu">${esc(o.desc)}</div><div class="mu">To: ${esc(o.addr)}</div>${o.stage<3?mapSvg(o):""}<div class="steps">${st.map((s,i)=>`<i class="${i<=o.stage?"d":""}"></i>`).join("")}</div><b style="color:var(--ac)">${st[o.stage]}</b>${o.stage<3?'<span class="mu"> · ETA ~'+Math.ceil((1-(o.p||0))*15)+' min</span>':""}${o.when&&o.when!="Now"?'<div class="mu">Scheduled: '+esc(o.when)+'</div>':""}${o.pay?'<div class="mu">Payment: '+esc(o.pay)+'</div>':""}${o.stage==3?doneBar(o):""}</div>`}).join("");
+}
+function render(){
+  nav();ub();$("#cc").textContent=Object.values(cart).reduce((a,c)=>a+c.qty,0);
+  const m=$("#main");
+  m.innerHTML=tab=="food"?list(FOOD,"f"):tab=="groc"?list(GROC,"g"):tab=="parcel"?parcelView():tab=="orders"?ordersView():(tab=="driver"||tab=="admin")&&!staff?'<div class="empty">Staff only.</div>':tab=="driver"?driverView():adminView();
+  const qi=$("#q");if(qi){qi.oninput=e=>{q=e.target.value;const p=e.target.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)}}
+}
+$("#main").onclick=e=>{
+  const id=e.target.dataset.id;
+  if(e.target.id=="oi"){authOpen();return}
+  if(e.target.dataset.c!==undefined){cat=e.target.dataset.c;render();return}
+  const dp=e.target.closest("[data-p]");if(dp){applyPromo(dp.dataset.p);return}
+  const f=e.target.dataset.f;if(f){favs=favs.includes(f)?favs.filter(x=>x!=f):[...favs,f];try{localStorage.setItem("dropit_favs",JSON.stringify(favs))}catch(er){}render();return}
+  const r=e.target.dataset.r;if(r){const [i,n]=r.split(":"),o=orders.find(x=>x.id==i);if(o){fs(o,{rate:+n})}return}
+  const ro=e.target.dataset.ro;if(ro){const o=orders.find(x=>x.id==ro);if(o){cart=Object.fromEntries((o.items||[]).map(([k,v])=>[k,{...v}]));render();openCart()}return}
+  const av=e.target.dataset.adv;if(av){const o=orders.find(x=>x.id==av);if(o&&o.stage<3){const s=o.stage+1;fs(o,{hold:true,stage:s,p:[0,.15,.4,1][s]})}return}
+  const dl=e.target.dataset.del;if(dl){const o=orders.find(x=>x.id==dl);if(o)db.ref("orders/"+o.uid+"/"+o.did).remove();return}
+  if(id){const d=(id[0]=="f"?FOOD:GROC)[+id.slice(1)];cart[id]=cart[id]||{name:d[0],price:d[2],qty:0};cart[id].qty++;render();bump();return}
+  const cd=e.target.closest(".item");if(cd){detail(cd.dataset.d);return}
+  if(e.target.id=="bk"){
+    const pu=$("#pu").value.trim(),dr=$("#do").value.trim();
+    if(!me){authOpen();return}
+    if(!pu||!dr){alert2("Please enter both addresses.");return}
+    const sz=$("#sz").value,sp=+$("#sp").value;
+    placeOrder({parcel:1,u:me.email,desc:`${sz} parcel${sp?" (Express)":""} from ${pu}`,addr:dr,total:SIZES[sz]+sp,stage:0});
+    save();tab="orders";render();
+  }
+};
+function alert2(t){const b=$("#bk");b.textContent=t;setTimeout(()=>b.textContent="Book pickup",1800)}
+function openCart(){
+  const ks=Object.keys(cart),sub=ks.reduce((a,k)=>a+cart[k].price*cart[k].qty,0);const {fee,disc,total,ok}=calc(sub);
+  $("#sh").innerHTML=`<div class="row"><h2 style="margin:0">Your cart</h2><button class="add" id="x">Close</button></div>`+(ks.length?
+  ks.map(k=>`<div class="row" style="margin:12px 0"><span>${esc(cart[k].name)}<br><small class="mu">${R(cart[k].price)}${cart[k].note?" · "+esc(cart[k].note):""}</small></span><span class="qty"><button data-m="${k}">−</button> ${cart[k].qty} <button data-p="${k}">+</button></span></div>`).join("")+
+  `<hr style="border:0;border-top:1px solid var(--bd)"><div class="row"><span>Subtotal</span><span>${R(sub)}</span></div><div class="row"><span>Delivery ${sub>=300?"(free over R300)":""}</span><span>${R(fee)}</span></div>${disc?`<div class="row"><span>Promo ${promo}</span><span>−${R(disc)}</span></div>`:""}<div class="row" style="margin:8px 0 14px"><b>Total</b><b>${R(total)}</b></div><div class="row"><input id="pc" placeholder="Promo code" value="${promo||""}" style="margin:0"><button class="add" id="pa">Apply</button></div><div class="err" id="pe" style="margin-top:6px">${promo&&!ok?"That code doesn’t apply to this order.":""}</div>
+  <label>Delivery address</label><input id="ad" placeholder="Where should we deliver?">${me&&users[me.email]&&(users[me.email].addrs||[]).length?'<div class="chips">'+users[me.email].addrs.map((a,i)=>`<button class="chip" data-a="${i}">📍 ${esc(a.slice(0,22))}</button>`).join("")+'</div>':""}<label><input type="checkbox" id="sv" style="width:auto;margin:0 6px 0 0">Save this address</label><label style="display:block;margin-top:12px">Deliver</label><select id="wh"><option>Now</option><option>Today 18:00</option><option>Today 19:00</option><option>Tomorrow 12:00</option></select><label>Pay with</label><select id="py"><option>Card (demo)</option><option>Cash on delivery</option><option>EFT (demo)</option></select><button class="big" id="co" data-t="${total}">Place order</button>`
+  :'<div class="empty">Your cart is empty.</div>');
+  $("#sheet").classList.add("show");
+}
+function hero(){return `<div class="hero"><h2>Anything.<br>Delivered.</h2><p>Food, groceries and parcels to your door in minutes.</p></div><div class="deals"><div class="deal" data-p="FIRST20"><b>FIRST20</b><span>20% off your first order</span></div><div class="deal" data-p="FREEDEL"><b>FREEDEL</b><span>Free delivery today</span></div><div class="deal" data-p="SAVE30"><b>SAVE30</b><span>R30 off orders over R200</span></div></div>`}
+function chips(data){const cs=[...new Set(data.map(d=>d[1]))];return `<div class="chips"><button class="chip ${cat?"":"on"}" data-c="">All</button><button class="chip ${cat=="__fav"?"on":""}" data-c="__fav">♥ Favourites</button>${cs.map(c=>`<button class="chip ${cat==c?"on":""}" data-c="${esc(c)}">${data.find(d=>d[1]==c)[3]} ${esc(c)}</button>`).join("")}</div>`}
+function calc(sub){let fee=sub&&sub<300?25:0,disc=0,ok=true;
+  if(promo=="FIRST20"){if(!orders.some(o=>me&&o.u===me.email))disc=sub*.2;else ok=false}
+  else if(promo=="FREEDEL")fee=0;
+  else if(promo=="SAVE30"){if(sub>=200)disc=30;else ok=false}
+  else if(promo)ok=false;
+  return{fee,disc,ok,total:Math.max(0,sub+fee-disc)}}
+function toast(m){let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";document.body.appendChild(t)}t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2200)}
+function applyPromo(c){promo=c;toast("Code "+c+" saved — it will apply in your cart")}
+function mapSvg(o){const p=o.p==null?0:o.p,t=Math.min(1,Math.max(0,(p-.15)/.85)),u=1-t;
+  const x=u*u*30+2*u*t*150+t*t*290,y=u*u*95+2*u*t*10+t*t*85;
+  return `<svg viewBox="0 0 320 120" width="100%" style="display:block;border-radius:12px;background:var(--bg);margin:10px 0 4px" role="img" aria-label="Driver location"><path d="M0 30H320M0 70H320M60 0V120M160 0V120M250 0V120" style="stroke:var(--bd);stroke-width:5;fill:none"/><path d="M30 95Q150 10 290 85" pathLength="1" style="stroke:var(--mu);stroke-width:3;fill:none;stroke-dasharray:.02 .03;opacity:.5"/><path d="M30 95Q150 10 290 85" pathLength="1" style="stroke:var(--ac);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:${t} 1"/><text x="30" y="100" font-size="22" text-anchor="middle">${o.parcel?"📦":"🏪"}</text><text x="290" y="90" font-size="22" text-anchor="middle">🏠</text><text x="${x.toFixed(1)}" y="${(y+6).toFixed(1)}" font-size="24" text-anchor="middle">🛵</text></svg>`}
+let favs=[],dsel=null;try{favs=JSON.parse(localStorage.getItem("dropit_favs")||"[]")}catch(e){}
+const EX=[["Extra cheese",10],["Extra sauce",5],["Make it a combo",25]];
+const ST={"Burger Barn":[4.8,"20–30 min",1],"Pizza Place":[4.6,"25–35 min",0],"Sushi Co.":[4.9,"30–40 min",0],"Wrap Shack":[4.5,"15–25 min",1],"Taco Town":[4.7,"20–30 min",0],"Spice Route":[4.8,"30–40 min",1],"Shake Lab":[4.6,"10–20 min",0],Dairy:[4.7,"15–25 min",1],Bakery:[4.9,"15–25 min",0],Fruit:[4.6,"20–30 min",1],Pantry:[4.5,"20–30 min",0],Veg:[4.7,"15–25 min",0]};
+function sl(c){const s=ST[c];return s?`★ ${s[0]} · ${s[1]}${s[2]?" · Free delivery":""}`:""}
+function bump(){const b=$("#cb");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
+function saveAddr(a){const u=users[me.email],l=u.addrs=u.addrs||[];if(!l.includes(a)){l.unshift(a);l.length=Math.min(l.length,3)}db.ref("users/"+me.uid+"/addrs").set(l).catch(()=>{})}
+function detail(id,keep){
+  const d=(id[0]=="f"?FOOD:GROC)[+id.slice(1)],fd=id[0]=="f";
+  if(!keep||!dsel||dsel.id!=id)dsel={id,qty:1,ex:[]};
+  const ex=dsel.ex.reduce((a,i)=>a+EX[i][1],0),tot=(d[2]+ex)*dsel.qty,nt=$("#dn")?$("#dn").value:"";
+  $("#sh").innerHTML=`<div class="row"><h2 style="margin:0">${esc(d[0])}</h2><button class="add" id="x">Close</button></div><div class="ph" style="margin-top:12px;aspect-ratio:16/9"><span class="e" style="font-size:72px">${d[3]}</span><img src="images/${slug(d[0])}.jpg" alt=""></div><p class="mu">${esc(d[1])} · ${sl(d[1])}</p><p>${fd?"Freshly made and delivered hot from "+esc(d[1])+".":"Fresh from "+esc(d[1])+", picked and packed for you."}</p>${fd?'<label>Add extras</label><div class="chips">'+EX.map((x,i)=>`<button class="chip ${dsel.ex.includes(i)?"on":""}" data-ex="${i}">${x[0]} +R${x[1]}</button>`).join("")+'</div>':""}<label>Special instructions</label><input id="dn" maxlength="80" value="${esc(nt)}" placeholder="e.g. no onions"><div class="row"><span class="qty"><button data-dq="-1">−</button> <b>${dsel.qty}</b> <button data-dq="1">+</button></span><button class="big" id="da" style="width:auto;padding:12px 20px">Add · ${R(tot)}</button></div>`;
+  $("#sheet").classList.add("show");
+}
+function addDetail(){const id=dsel.id,d=(id[0]=="f"?FOOD:GROC)[+id.slice(1)],ex=[...dsel.ex].sort(),k=ex.length?id+"|"+ex.join(","):id,note=$("#dn").value.trim();
+  cart[k]=cart[k]||{name:d[0]+(ex.length?" + "+ex.map(i=>EX[i][0]).join(", "):""),price:d[2]+ex.reduce((a,i)=>a+EX[i][1],0),qty:0};
+  cart[k].qty+=dsel.qty;if(note)cart[k].note=note;
+  $("#sheet").classList.remove("show");render();bump();toast("Added to cart")}
+function doneBar(o){return `<div class="row" style="margin-top:10px"><span>${[1,2,3,4,5].map(n=>`<button class="star" data-r="${o.id}:${n}" aria-label="Rate ${n}">${(o.rate||0)>=n?"★":"☆"}</button>`).join("")}</span>${o.parcel?"":`<button class="add" data-ro="${o.id}">Reorder</button>`}</div>`}
+function driverView(){const a=orders.filter(o=>o.stage<3);return `<div class="panel"><b>🛵 Driver jobs</b><p class="mu">Live orders from all customers.</p></div>`+(a.length?a.map(o=>`<div class="panel"><div class="row"><b>#${o.id}</b><span class="mu">${["Placed","Preparing","On the way"][o.stage]}</span></div><div>${esc(o.desc)}</div><div class="mu">Deliver to: ${esc(o.addr)}${o.when&&o.when!="Now"?" · "+esc(o.when):""}</div><button class="big" style="margin-top:10px" data-adv="${o.id}">${["Accept & start preparing","Picked up – on the way","Mark delivered"][o.stage]}</button></div>`).join(""):'<div class="empty">No active jobs.</div>')}
+function adminView(){const rev=orders.reduce((a,o)=>a+o.total,0),k=(l,v)=>`<div class="panel"><small class="mu">${l}</small><h2 style="margin:0">${v}</h2></div>`;
+  return `<div class="panel"><b>📊 Admin dashboard</b><p class="mu">Live data from all customers.</p></div><div class="grid">${k("Orders",orders.length)}${k("Revenue",R(rev))}${k("Delivered",orders.filter(o=>o.stage==3).length)}${k("Customers",new Set(orders.map(o=>o.uid)).size)}</div><div class="panel"><b>Promo codes</b><p class="mu">FIRST20 · FREEDEL · SAVE30</p></div>`+orders.map(o=>`<div class="panel"><div class="row"><b>#${o.id} · ${R(o.total)}</b><button class="add" data-del="${o.id}">Remove</button></div><div class="mu">${esc(o.u||"")} · ${esc(o.desc)}</div></div>`).join("")}
+$("#ft").onclick=e=>{const v=e.target.dataset.v;if(v){tab=v;render();scrollTo(0,0)}};
+async function setMe(u){
+  const live=()=>["orders","driver","admin"].includes(tab);
+  if(!u){me=null;staff=false;stopOrders();orders=[];$("#ft").style.display="none";if(tab=="driver"||tab=="admin")tab="food";render();return}
+  me={name:u.displayName||u.email.split("@")[0],email:u.email,uid:u.uid};
+  users[me.email]={name:me.name,addrs:[]};ub();
+  try{const [s,d]=await Promise.all([db.ref("staff/"+u.uid).get(),db.ref("users/"+u.uid+"/addrs").get()]);staff=s.exists();if(d.exists())users[me.email].addrs=Object.values(d.val())}catch(e){staff=false}
+  $("#ft").style.display=staff?"block":"none";
+  listen();if(live())render();
+}
+function stopOrders(){if(unsub){unsub();unsub=null}}
+function listen(){stopOrders();const r=db.ref(staff?"orders":"orders/"+me.uid);
+  const h=r.on("value",s=>{const v=s.val()||{},a=[];
+    const add=(u,m)=>Object.entries(m||{}).forEach(([k,o])=>{o.did=k;o.uid=o.uid||u;try{o.items=JSON.parse(o.itemsJson||"[]")}catch(e){o.items=[]}a.push(o)});
+    if(staff)Object.entries(v).forEach(([u,m])=>add(u,m));else add(me.uid,v);
+    orders=a.sort((x,y)=>y.t0-x.t0);if(["orders","driver","admin"].includes(tab))render()},()=>toast("Couldn\u2019t load orders"));
+  unsub=()=>r.off("value",h)}
+function fs(o,patch){db.ref("orders/"+o.uid+"/"+o.did).update(patch).catch(()=>toast("Couldn’t update the order"))}
+function placeOrder(o){o.id=Math.floor(100000+Math.random()*900000);o.uid=me.uid;o.t0=Date.now();o.p=0;db.ref("orders/"+me.uid).push(o).catch(()=>toast("Couldn’t place the order. Try again."))}
+function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+document.addEventListener("error",e=>{if(e.target.tagName=="IMG")e.target.remove()},true);
+function ub(){$("#ub").textContent=me?"👤 "+me.name.split(" ")[0]:"Sign in"}
+async function hash(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dropit:"+s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
+function authOpen(n){
+  next=n||null;const up=mode=="up";
+  $("#sh").innerHTML=`<div class="row"><h2 style="margin:0">${up?"Create account":"Sign in"}</h2><button class="add" id="x">Close</button></div><p class="mu">Sign in to place orders and track your deliveries.</p>${up?'<label>Full name</label><input id="an" autocomplete="name">':""}<label>Email</label><input id="ae" type="email" autocomplete="email"><label>Password</label><input id="ap" type="password" autocomplete="${up?"new-password":"current-password"}" placeholder="At least 6 characters"><div class="err" id="er"></div><button class="big" id="go">${up?"Register":"Sign in"}</button><p style="text-align:center"><button class="link" data-md="${up?"in":"up"}">${up?"Already have an account? Sign in":"New here? Create an account"}</button></p>`;
+  $("#sheet").classList.add("show");
+}
+async function doAuth(){
+  const up=mode=="up",er=m=>$("#er").textContent=m;
+  const em=$("#ae").value.trim().toLowerCase(),pw=$("#ap").value,nm=up?$("#an").value.trim():"";
+  if(up&&!nm)return er("Please enter your name.");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return er("Enter a valid email address.");
+  if(pw.length<6)return er("Password must be at least 6 characters.");
+  $("#go").disabled=true;
+  try{
+    if(up){const c=await auth.createUserWithEmailAndPassword(em,pw);await c.user.updateProfile({displayName:nm});await setMe(auth.currentUser)}
+    else await auth.signInWithEmailAndPassword(em,pw);
+  }catch(x){$("#go").disabled=false;const m={"auth/email-already-in-use":"An account with this email already exists.","auth/invalid-credential":"Incorrect email or password.","auth/wrong-password":"Incorrect email or password.","auth/user-not-found":"Incorrect email or password.","auth/too-many-requests":"Too many attempts. Try again later.","auth/network-request-failed":"Network error. Check your connection."};return er(m[x.code]||"Something went wrong. Try again.")}
+  $("#sheet").classList.remove("show");
+  const n=next;next=null;if(n)setTimeout(n,400);
+}
+function acct(){$("#sh").innerHTML=`<div class="row"><h2 style="margin:0">My account</h2><button class="add" id="x">Close</button></div><p><b>${esc(me.name)}</b><br><span class="mu">${esc(me.email)}</span></p><button class="big" id="so">Sign out</button>`;$("#sheet").classList.add("show")}
+function theme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("dropit_theme",t)}catch(e){}$("#tb").textContent=t=="dark"?"☀️":"🌙"}
+let th=null;try{th=localStorage.getItem("dropit_theme")}catch(e){}
+if(!th)th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+theme(th);
+$("#tb").onclick=()=>theme(document.documentElement.dataset.theme=="dark"?"light":"dark");
+$("#ub").onclick=()=>me?acct():authOpen();
+$("#cb").onclick=openCart;
+$("#sheet").onclick=e=>{
+  const t=e.target;
+  if(t.id=="sheet"||t.id=="x"){$("#sheet").classList.remove("show");return}
+  if(t.dataset.md){mode=t.dataset.md;authOpen(next);return}
+  if(t.id=="go"){doAuth();return}
+  if(t.dataset.a!==undefined){$("#ad").value=users[me.email].addrs[+t.dataset.a];return}
+  if(t.dataset.ex!==undefined){const i=+t.dataset.ex,a=dsel.ex;dsel.ex=a.includes(i)?a.filter(x=>x!=i):[...a,i];detail(dsel.id,1);return}
+  if(t.dataset.dq){dsel.qty=Math.max(1,dsel.qty+ +t.dataset.dq);detail(dsel.id,1);return}
+  if(t.id=="da"){addDetail();return}
+  if(t.id=="pa"){const c=$("#pc").value.trim().toUpperCase();promo=c||null;openCart();return}
+  if(t.id=="so"){auth.signOut();$("#sheet").classList.remove("show");render();return}
+  if(t.dataset.p){cart[t.dataset.p].qty++;openCart();render()}
+  if(t.dataset.m){if(--cart[t.dataset.m].qty<=0)delete cart[t.dataset.m];openCart();render()}
+  if(t.id=="co"){
+    if(!me){authOpen(openCart);return}
+    const ad=$("#ad").value.trim();if(!ad){$("#ad").focus();return}
+    const desc=Object.values(cart).map(c=>c.qty+"× "+c.name+(c.note?" ["+c.note+"]":"")).join(", ");
+    placeOrder({u:me.email,desc,addr:ad,total:+t.dataset.t,stage:0,itemsJson:JSON.stringify(Object.entries(cart)),pay:$("#py").value,when:$("#wh").value,hold:$("#wh").value!="Now"?1:0});if($("#sv")&&$("#sv").checked)saveAddr(ad);toast("Order placed 🎉");
+    cart={};save();$("#sheet").classList.remove("show");tab="orders";render();
+  }
+};
+setInterval(()=>{let ch=0;orders.forEach(o=>{if(!o.hold&&o.t0){const p=Math.min(1,(Date.now()-o.t0)/60000);if(p!==o.p){o.p=p;ch=1}o.stage=p>=1?3:p>=.4?2:p>=.15?1:0}});if(ch&&["orders","driver"].includes(tab))render()},500);
+render();
+auth.onAuthStateChanged(setMe);
+</script>
+</body>
+</html>
